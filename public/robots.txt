@@ -1,5 +1,14 @@
 User-agent: *
 Allow: /
 Disallow: /calculator
+Disallow: /ka/
+Disallow: /*?utm_
+Disallow: /*?from=
+Disallow: /*?ref=
+Disallow: /*?lang=
+Disallow: /*?lng=
 
-Sitemap: https://matveev-master.ge/sitemap.xml
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&from&ref&lang&lng /
+
+Sitemap: https://mkbalkon.ru/sitemap.xml
+Host: https://mkbalkon.ru

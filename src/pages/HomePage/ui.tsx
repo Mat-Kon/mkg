@@ -4,8 +4,11 @@ import { CONTACTS } from "@/data/contacts";
 import { WORKS } from "@/data/works";
 import { ImageWithFallback } from "@/components/ImageWithFallback";
 import { ServiceIcon, type ServiceIconName } from "@/components/ServiceIcon";
-import styles from "./index.module.scss";
 import { Seo } from "@/components/Seo";
+import styles from "./index.module.scss";
+import { ContactCta } from "@/components/ContactCta";
+
+const SITE_URL = "https://mkbalkon.ru";
 
 type ServicePreview = {
   icon: ServiceIconName;
@@ -16,26 +19,50 @@ type ServicePreview = {
     | "otdelka"
     | "setka"
     | "montazh";
+  href: string;
 };
 
 const SERVICES_PREVIEW: ServicePreview[] = [
-  { icon: "osteklenie", labelKey: "osteklenie" },
-  { icon: "remont", labelKey: "remont" },
-  { icon: "steklopaket", labelKey: "steklopaket" },
-  { icon: "otdelka", labelKey: "otdelka" },
-  { icon: "setka", labelKey: "setka" },
-  { icon: "montazh", labelKey: "montazh" },
+  {
+    icon: "osteklenie",
+    labelKey: "osteklenie",
+    href: "/works/osteklenie-lodzhii",
+  },
+  { icon: "remont", labelKey: "remont", href: "/services" },
+  { icon: "steklopaket", labelKey: "steklopaket", href: "/services" },
+  {
+    icon: "otdelka",
+    labelKey: "otdelka",
+    href: "/works/otdelka-pod-kluch-seraya",
+  },
+  { icon: "setka", labelKey: "setka", href: "/services" },
+  { icon: "montazh", labelKey: "montazh", href: "/works/balkon-pod-klyuch" },
 ];
 
 const FEATURE_KEYS = ["control", "experience", "honest", "warranty"] as const;
 const STEP_KEYS = ["request", "measure", "estimate", "work"] as const;
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: `${SITE_URL}/`,
+  name: "Матвеев Мастер",
+  inLanguage: "ru-RU",
+  publisher: { "@id": `${SITE_URL}/#business` },
+};
 
 export const HomePage = () => {
   const { t } = useT();
 
   return (
     <>
-      <Seo title={t.home.meta.title} description={t.home.meta.description} />
+      <Seo
+        title={t.home.meta.title}
+        description={t.home.meta.description}
+        canonical="/"
+        jsonLd={websiteJsonLd}
+      />
       {/* HERO */}
       <section className={styles.hero}>
         <div className={`container ${styles.heroInner}`}>
@@ -95,14 +122,18 @@ export const HomePage = () => {
           </div>
           <div className={styles.servicesGrid}>
             {SERVICES_PREVIEW.map((item) => (
-              <div key={item.labelKey} className={styles.serviceCard}>
+              <Link
+                key={item.labelKey}
+                to={item.href}
+                className={styles.serviceCard}
+              >
                 <div className={styles.serviceIcon}>
                   <ServiceIcon name={item.icon} size={26} />
                 </div>
                 <div className={styles.serviceTitle}>
                   {t.home.services.items[item.labelKey]}
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
           <div className={styles.sectionCta}>
@@ -191,50 +222,8 @@ export const HomePage = () => {
           </div>
         </div>
       </section>
-
-      {/* FINAL CTA */}
-      <section className={styles.cta}>
-        <div className={`container ${styles.ctaInner}`}>
-          <h2 className={styles.ctaTitle}>{t.home.finalCta.title}</h2>
-          <p className={styles.ctaText}>{t.home.finalCta.text}</p>
-          <div className={styles.ctaActions}>
-            <Link to="/calculator" className={styles.primaryBtn}>
-              {t.home.finalCta.button}
-            </Link>
-          </div>
-
-          <div className={styles.ctaContacts}>
-            <a
-              href={`https://wa.me/${CONTACTS.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles.contactBtn} ${styles.whatsapp}`}
-            >
-              {t.home.finalCta.whatsapp}
-            </a>
-            <a
-              href={`https://t.me/${CONTACTS.telegram}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles.contactBtn} ${styles.telegram}`}
-            >
-              {t.home.finalCta.telegram}
-            </a>
-            <a
-              href={`mailto:${CONTACTS.email}`}
-              className={`${styles.contactBtn} ${styles.email}`}
-            >
-              {t.home.finalCta.email}
-            </a>
-            <a
-              href={`tel:${CONTACTS.phone}`}
-              className={`${styles.contactBtn} ${styles.phone}`}
-            >
-              {t.home.finalCta.phone}
-            </a>
-          </div>
-        </div>
-      </section>
+      
+      <ContactCta/>
     </>
   );
 };

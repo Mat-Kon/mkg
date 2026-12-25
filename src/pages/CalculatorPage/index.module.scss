@@ -56,7 +56,7 @@
   align-items: end;
 
   @include media-md {
-    grid-template-columns: 1fr 1fr 40px;
+    grid-template-columns: 1fr 1fr;
   }
 }
 

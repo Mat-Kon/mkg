@@ -5,6 +5,7 @@ import { useT } from "@/i18n/context";
 import { CONTACTS } from "@/data/contacts";
 import styles from "./index.module.scss";
 import { Seo } from "@/components/Seo";
+import { ContactCta } from "@/components/ContactCta";
 
 type Row = {
   rowId: number;
@@ -296,39 +297,7 @@ export const CalculatorPage = () => {
           </div>
         </div>
 
-        <div className={styles.contactBlock}>
-          <div className={styles.contactTitle}>{t.contactCta.title}</div>
-          <div className={styles.contactGrid}>
-            <a
-              href={`https://wa.me/${CONTACTS.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles.contactBtn} ${styles.whatsapp}`}
-            >
-              {t.contactCta.whatsapp}
-            </a>
-            <a
-              href={`https://t.me/${CONTACTS.telegram}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles.contactBtn} ${styles.telegram}`}
-            >
-              {t.contactCta.telegram}
-            </a>
-            <a
-              href={`mailto:${CONTACTS.email}`}
-              className={`${styles.contactBtn} ${styles.email}`}
-            >
-              {t.contactCta.email}
-            </a>
-            <a
-              href={`tel:${CONTACTS.phone}`}
-              className={`${styles.contactBtn} ${styles.phone}`}
-            >
-              {t.contactCta.phone}
-            </a>
-          </div>
-        </div>
+        <ContactCta buttonLabel="Посмотреть работы" buttonLink="/works"/>
       </div>
     </>
   );

@@ -32,7 +32,7 @@ export const ContactCta = ({
       </div>
 
       <div className={styles.ctaContacts}>
-        <a
+        {/* <a
           href={`https://wa.me/${CONTACTS.whatsapp}`}
           target="_blank"
           rel="noopener noreferrer"
@@ -47,7 +47,7 @@ export const ContactCta = ({
           className={`${styles.contactBtn} ${styles.telegram}`}
         >
           {t.contactCta.telegram}
-        </a>
+        </a> */}
         <a
           href={`mailto:${CONTACTS.email}`}
           className={`${styles.contactBtn} ${styles.email}`}

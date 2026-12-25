@@ -11,5 +11,5 @@ export const CONTACTS: Contacts = {
   phoneDisplay: "+7 (900) 130-60-69",
   whatsapp: "+79001306069",
   telegram: "Tolskon",
-  email: "mk_balkon@mail.ru",
+  email: "mat_kon@mail.ru",
 };

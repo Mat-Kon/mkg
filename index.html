@@ -18,26 +18,26 @@
     />
     <meta name="theme-color" content="#1a1a1a" />
 
-    <!-- Базовая SEO. Seo.tsx перезапишет на внутренних страницах -->
     <title>
-      Матвеев Мастер — ремонт и обслуживание окон и балконов в Ростове-на-Дону
+      Матвеев Мастер — ремонт и обслуживание окон и балконов в Ростове-на-Дону и
+      Аксае
     </title>
     <meta
       name="description"
       content="Частный мастер по окнам и балконам в Ростове-на-Дону. Ремонт, регулировка, остекление, отделка, электрика. Опыт с 2014 года, гарантия на работы, бесплатный замер."
     />
-    <meta
-      name="keywords"
-      content="ремонт балконов Ростов-на-Дону, остекление балконов, ремонт окон ПВХ, регулировка окон, отделка балконов, мастер по балконам"
-    />
-    <meta name="author" content="Матвеев Константин" />
+    <meta name="author" content="Матвеев Константин Эдуардович" />
     <meta
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
     <link rel="canonical" href="https://mkbalkon.ru/" />
 
-    <!-- Open Graph (базовое, переопределяется Seo.tsx) -->
+    <!-- Верификация в поисковых панелях -->
+    <meta name="yandex-verification" content="14a9e204a5f91cf1" />
+    <meta name="google-site-verification" content="google-site-verification=6HJ-t9qoLrMbqLQ4UA4IOKhPcWjERZdNjmv9QvlMLLc" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Матвеев Мастер" />
     <meta property="og:locale" content="ru_RU" />
@@ -76,27 +76,36 @@
       content="https://mkbalkon.ru/images/og-default.jpg"
     />
 
-    <!-- Schema.org: LocalBusiness (базовая, для главной; на других страницах Seo.tsx добавит своё) -->
+    <!-- Schema.org: LocalBusiness -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
+        "@id": "https://mkbalkon.ru/#business",
         "name": "Матвеев Мастер",
-        "description": "Частный мастер по ремонту, обслуживанию и остеклению окон и балконов в Ростове-на-Дону.",
+        "legalName": "Самозанятый Матвеев К.Э.",
+        "description": "Частный мастер по ремонту, обслуживанию и остеклению окон и балконов в Ростове-на-Дону и Аксае.",
         "url": "https://mkbalkon.ru/",
         "telephone": "+79001306069",
-        "email": "mk_balkon@mail.ru",
+        "email": "mat_kon@mail.ru",
         "image": "https://mkbalkon.ru/images/og-default.jpg",
         "priceRange": "₽₽",
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "ул. 3-я Семейная, 4",
           "addressLocality": "Ростов-на-Дону",
+          "postalCode": "344065",
           "addressCountry": "RU"
         },
-        "areaServed": {
-          "@type": "City",
-          "name": "Ростов-на-Дону"
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 47.2854318,
+          "longitude": 39.7646399
         },
+        "areaServed": [
+          { "@type": "City", "name": "Ростов-на-Дону" },
+          { "@type": "City", "name": "Аксай" }
+        ],
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": [
@@ -111,21 +120,22 @@
           "opens": "10:00",
           "closes": "19:00"
         },
-        "founder": {
-          "@type": "Person",
-          "name": "Константин Матвеев"
-        },
-        "foundingDate": "2014"
+        "founder": { "@type": "Person", "name": "Константин Матвеев" },
+        "foundingDate": "2014",
+        "sameAs": [
+          "https://uslugi.yandex.ru/profile/KonstantinEhduardovichM-186907",
+          "https://t.me/Tolskon",
+          "https://wa.me/79001306069"
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5",
+          "reviewCount": "92",
+          "bestRating": "5",
+          "worstRating": "1"
+        }
       }
     </script>
-
-    <!-- Preconnect для внешних ресурсов (если будут) -->
-    <!-- <link rel="preconnect" href="https://fonts.googleapis.com" /> -->
-    <!-- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /> -->
-
-    <!-- Верификация в поисковых панелях. Раскомментируйте и вставьте свои коды -->
-    <!-- <meta name="yandex-verification" content="ВАШ_КОД_ЯНДЕКСА" /> -->
-    <!-- <meta name="google-site-verification" content="ВАШ_КОД_GOOGLE" /> -->
   </head>
   <body>
     <div id="root"></div>
@@ -152,7 +162,8 @@
           Телефон: <a href="tel:+79001306069">+7 (900) 130-60-69</a><br />
           WhatsApp: <a href="https://wa.me/79001306069">написать</a><br />
           Telegram: <a href="https://t.me/Tolskon">написать</a><br />
-          Email: <a href="mailto:mk_balkon@mail.ru">mk_balkon@mail.ru</a>
+          Email: <a href="mailto:mat_kon@mail.ru">mat_kon@mail.ru</a><br />
+          Адрес: г. Ростов-на-Дону, ул. 3-я Семейная, 4
         </p>
       </div>
     </noscript>

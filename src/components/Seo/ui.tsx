@@ -15,8 +15,11 @@ type Props = {
 };
 
 const SITE_NAME = "Матвеев Мастер";
-const SITE_URL = "https://mkbalkon.ru"; 
+const SITE_URL = "https://mkbalkon.ru";
 const DEFAULT_IMAGE = "/images/og-default.jpg";
+
+const ROBOTS_INDEX =
+  "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
 const upsertMeta = (
   attr: "name" | "property",
@@ -73,6 +76,9 @@ const absoluteImage = (image?: string) => {
   return `${SITE_URL}${src.startsWith("/") ? src : `/${src}`}`;
 };
 
+// Убираем query/hash из canonical, чтобы не плодить дубли
+const cleanPath = (path: string) => path.split(/[?#]/)[0] || "/";
+
 export const Seo = ({
   title,
   description,
@@ -85,24 +91,23 @@ export const Seo = ({
 }: Props) => {
   const location = useLocation();
 
-  // canonical и og:url — всегда чистый путь без query/hash
-  const cleanPath = canonical ?? location.pathname;
-  const currentUrl = `${SITE_URL}${cleanPath === "/" ? "" : cleanPath}`;
-  const fullTitle = `${title} — ${SITE_NAME}`;
+  const path = cleanPath(canonical ?? location.pathname);
+  const currentUrl = `${SITE_URL}${path === "/" ? "" : path}`;
+
+  // Не дублируем бренд, если он уже есть в title
+  const fullTitle = title.includes(SITE_NAME)
+    ? title
+    : `${title} — ${SITE_NAME}`;
+
   const absoluteImg = absoluteImage(image);
 
   useEffect(() => {
     document.title = fullTitle;
 
-    // Обычные meta
     if (description) upsertMeta("name", "description", description);
 
-    // Robots
-    if (noindex) {
-      upsertMeta("name", "robots", "noindex, follow");
-    } else {
-      removeMeta("name", "robots");
-    }
+    // Robots: не удаляем, а ставим дефолт с max-image-preview
+    upsertMeta("name", "robots", noindex ? "noindex, follow" : ROBOTS_INDEX);
 
     // Open Graph
     upsertMeta("property", "og:title", fullTitle);
@@ -112,8 +117,9 @@ export const Seo = ({
     upsertMeta("property", "og:url", currentUrl);
     if (description) upsertMeta("property", "og:description", description);
     upsertMeta("property", "og:image", absoluteImg);
+    upsertMeta("property", "og:image:width", "1200");
+    upsertMeta("property", "og:image:height", "630");
 
-    // Article-специфичное
     if (type === "article") {
       if (publishedAt) {
         upsertMeta("property", "article:published_time", publishedAt);
@@ -135,7 +141,6 @@ export const Seo = ({
     setJsonLd(jsonLd);
 
     return () => {
-      // При размонтировании очищаем JSON-LD, чтобы не накапливался
       setJsonLd(undefined);
     };
   }, [

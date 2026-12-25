@@ -2,6 +2,7 @@ import { useT } from "@/i18n/context";
 import { CONTACTS } from "@/data/contacts";
 import styles from "./index.module.scss";
 import { Seo } from "@/components/Seo";
+import { ContactCta } from "@/components/ContactCta";
 
 export const ContactsPage = () => {
   const { t } = useT();
@@ -103,29 +104,9 @@ export const ContactsPage = () => {
           </div>
         </div>
 
+
         <div className={`container ${styles.final}`}>
-          <div className={styles.finalCard}>
-            <h2 className={styles.finalTitle}>{t.contacts.finalTitle}</h2>
-            <p className={styles.finalText}>{t.contacts.finalText}</p>
-            <div className={styles.finalActions}>
-              <a
-                href={`https://wa.me/${CONTACTS.whatsapp}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${styles.btn} ${styles.whatsapp}`}
-              >
-                {t.contacts.finalWhatsapp}
-              </a>
-              <a
-                href={`https://t.me/${CONTACTS.telegram}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${styles.btn} ${styles.telegram}`}
-              >
-                {t.contacts.finalTelegram}
-              </a>
-            </div>
-          </div>
+          <ContactCta title={t.contacts.finalTitle} text={t.contacts.finalText}/>
         </div>
       </div>
     </>
